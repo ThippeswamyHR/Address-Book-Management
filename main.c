@@ -18,13 +18,16 @@ int main() {
 
     // Display the menu repeatedly until the user chooses Exit
     do {
-        printf("\nAddress Book Menu:\n");
+        printf("|======================================|");
+        printf("\n         Address Book Menu:          \n");
+        printf("|======================================|\n");
         printf("1. Create contact\n");
         printf("2. Search contact\n");
         printf("3. Edit contact\n");
         printf("4. Delete contact\n");
         printf("5. List all contacts\n");
         printf("6. Exit\n");
+        printf("|======================================|\n");
         printf("Enter your choice: ");
         scanf("%d", &choice);
         

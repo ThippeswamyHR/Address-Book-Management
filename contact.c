@@ -6,9 +6,8 @@
 #include <ctype.h>
 
 
-
 // Global variables used for performing different validation operations 
-int j,len,flag,count,attempt_count,k,m,res;
+int i,j,len,flag,count,attempt_count,k,m,res;
 
 // Temporary character array used to store the input name
 char temp[50];
@@ -95,6 +94,7 @@ int name_validation(AddressBook *addressBook,int i)
     }
     
 }
+
 // Function to validate the mobile number of a contact
 int number_validation(AddressBook *addressBook,int i)
 {
@@ -239,28 +239,32 @@ int email_validation(AddressBook *addressBook,int i)
 void listContacts(AddressBook *addressBook) 
 {
     // Sort contacts based on the chosen criteria
-    printf("by mistake choose 5 in main function  press(1)->Return back to main function or press(0)-> 'CONTINUE': ");
+    printf("By mistake enter 5 in main function  press(1)->Return back to main function or press(0)-> 'CONTINUE': ");
     scanf("%d",&m);
     if(m)
     {
         return;
     }
     //list the alla contats addres,email,phone number
+    printf("===============================================================================\n");
+    printf("                         ::: LIST ALL CONTACTS :::\n");
+    printf("===============================================================================\n");
+    printf("%-5s %-20s %-15s %-30s\n","Sl.No", "Name", "Phone Number", "Email Id");
+    printf("===============================================================================\n");
     for( k=0;k<addressBook->contactcount;k++)
     {
-        printf("Sl.no-%d ||Name:   %s || Phone number:  %s || Email Id:  %s\n",k,addressBook->contacts[k].name,addressBook->contacts[k].phone,addressBook->contacts[k].email);
-        printf("================================================================================================\n");
+        printf("%-5d.%-20s %-15s %-30s\n",k+1,addressBook->contacts[k].name,addressBook->contacts[k].phone,addressBook->contacts[k].email);
+        
     }
+    printf("===============================================================================\n");
 }
-
-
 
 //Define the logic for Creates new contacts
 void createContact(AddressBook *addressBook)
 {
 	/* Define the logic to create a Contacts */
     
-    printf("by mistake choose 1 in main function  press(1)->'EXIT' or press(0)-> 'CONTINUE': ");
+    printf("By mistake enter 1 in main function  press(1)->'EXIT' or press(0)-> 'CONTINUE': ");
     scanf("%d",&m);
     if(m)
     {
@@ -297,17 +301,20 @@ void createContact(AddressBook *addressBook)
         } 
 }
 
+
 //Define the logc for Search the contacts
 void searchContact(AddressBook *addressBook) 
 {
-    printf("by mistake choose 2 in main function  press(1)->'EXIT' or press(0)-> 'CONTINUE': ");
+    printf("By mistake enter 2 in main function  press(1)->'EXIT' or press(0)-> 'CONTINUE': ");
     scanf("%d",&m);
     if(m)// Exit the search function if the user chooses 1
     {
         return;
     }
     /* Display the search menu and allow the user to select a search option */
-    printf(":::MENU:::\n\n");
+    printf("====================\n");
+    printf("    :::MENU:::    \n\n");
+    printf("====================\n");
     printf("1.Search by Name\n");
     printf("2.Search by Phone\n");
     printf("3.Search by Emaile id\n");
@@ -334,16 +341,22 @@ void searchContact(AddressBook *addressBook)
             case 1:
                 printf("Enter the name: ");
                 scanf(" %[^\n]",name);
-
+                printf("|========================================================================|\n");
+                printf("                         SEARCHED NAME                                    \n");
+                printf("|========================================================================|\n");
                 for( i=0;i<addressBook->contactcount;i++)// Traverse all contacts to find a matching name
                 {
                     if(strcasecmp(name,addressBook->contacts[i].name)==0)
                     {
-                        printf("%s %s %s\n",addressBook->contacts[i].name,addressBook->contacts[i].phone,addressBook->contacts[i].email);
+                        printf("%d. %s %s %s\n",i+1,addressBook->contacts[i].name,addressBook->contacts[i].phone,addressBook->contacts[i].email);
+                        
                         flag=1;
                     }
                     
                 }
+                if(flag==1)
+                printf("|========================================================================|\n");
+                
                 if(flag==0)
                 {
                     printf("Name is not found: ");
@@ -402,7 +415,7 @@ void searchContact(AddressBook *addressBook)
 void editContact(AddressBook *addressBook)
 {
 // Ask the user whether they want to return to the main menu
-    printf("by mistake choose 3 in main function  press(1)->Return back to main function or press(0)-> 'CONTINUE': ");
+    printf("By mistake enter 3 in main function  press(1)->Return back to main function or press(0)-> 'CONTINUE': ");
     scanf("%d",&m);
     if(m)
     {
@@ -636,7 +649,7 @@ void editContact(AddressBook *addressBook)
 void deleteContact(AddressBook *addressBook)
 {
 	/* Define the logic for deletecontact */
-    printf("by mistake choose 4 in main function  press(1)->Return back to main function or press(0)-> 'CONTINUE': ");
+    printf("By mistake enter 4 in main function  press(1)->Return back to main function or press(0)-> 'CONTINUE': ");
     scanf("%d",&m);
     if(m)
     {
@@ -651,10 +664,12 @@ void deleteContact(AddressBook *addressBook)
     // Repeat the deletion operation until it is completed or cancelled
     do
     {   // Display the contact deletion menu 
+        printf("========================\n");
         printf("|-----::: MENU :::-----|\n");
         printf("========================\n");
         printf("1.Delet perticuler contact\n");
         printf("2.Delet all contact\n");
+        printf("========================\n");
         int choise;
         printf("Enter the choise: ");
         scanf("%d",&choise); // Declare a variable to store the user's menu choice
